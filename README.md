@@ -16,7 +16,7 @@ Production updates are uploaded separately to Cloudflare. Commits to this reposi
 - Update the shared appearance in `assets/site.css` and project figures in `assets/projects.css`.
 - `assets/site.js` handles the project filters and figure selectors. `assets/charts.js` draws the responsive result charts.
 - The build adds content versions to CSS and JavaScript URLs so returning visitors receive updated styling and interactions after deployment.
-- The portrait is `assets/portrait.jpg`. The résumé download is `Daniel_Jang_Resume.pdf`; its image preview and text transcript are stored separately.
+- The portrait is `assets/portrait.jpg`. The CV is available [by email](mailto:hdjang7@gmail.com?subject=CV%20request). Keep the document, preview and transcript out of this public repository.
 - The consumer-insights demo lives at `/projects/risk/dashboard/`. `scripts/dashboard-data.mjs` creates entirely fictional fixtures, `scripts/dashboard.mjs` builds the page and case-study preview, and `assets/dashboard.js`/`assets/dashboard.css` provide the analytics workspace. `assets/dashboard-model.mjs` is shared browser/validation logic for intersecting filters, aggregations, sorting and CSV export. Charts omit only their own dimension to keep comparison choices available; KPIs, record lists and exports use the full filter intersection. Summary previews use deterministic templates, not a live AI service. Never put company manuals, screenshots, original text, or source data in these files.
 
 Build the static pages with Node.js 22 or later:

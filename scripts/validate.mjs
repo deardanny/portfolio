@@ -12,6 +12,12 @@ const featuredIds = ['screening','teaming','tui','risk','education','power'];
 const read = file => readFile(join(root, file), 'utf8');
 const projectLinks = html => [...html.matchAll(/data-project="([^"]+)"/g)].map(m => m[1]);
 const home = await read('index.html');
+const cv = await read('cv/index.html');
+assert.ok(cv.includes('href="mailto:hdjang7@gmail.com?subject=CV%20request"'), 'CV requests must go to email');
+assert.doesNotMatch(cv, /(?:tel:|sms:|\.pdf\b|cv-preview\.png|<details\b)/i, 'CV page must remain request-only');
+for (const path of ['Daniel_Jang_Resume.pdf', 'assets/cv-preview.png', 'scripts/cv-text.txt']) {
+  await assert.rejects(stat(join(root, path)), { code: 'ENOENT' }, `Private CV file present: ${path}`);
+}
 const index = await read('projects/index.html');
 const demo = JSON.parse((await read('projects/risk/dashboard/index.html')).match(/<script type="application\/json" id="demo-data">([\s\S]*?)<\/script>/)[1]);
 assert.deepEqual(demo, demoData, 'Published demo data must match the synthetic fixture');

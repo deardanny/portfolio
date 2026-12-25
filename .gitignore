@@ -1,2 +1,7 @@
 .DS_Store
 node_modules/
+
+# Keep application materials private.
+/Daniel_Jang_Resume.pdf
+/assets/cv-preview.png
+/scripts/cv-text.txt
